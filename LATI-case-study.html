@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LATI Case Study</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LATI Case Study</h1>
+</header>
+<h1 id="lati-from-idea-to-app-store-solo">LATI — from idea to App Store, solo</h1>
+<p><em>Public version. No endpoints, secrets, user data or unreleased strategy.</em></p>
+<h2 id="problem">Problem</h2>
+<p>Organising a casual sports game means group chats, no-shows and no way to find players nearby.</p>
+<h2 id="vision">Vision</h2>
+<p>“Swipe sports, not faces”: find a nearby game and join in one tap; build trust through reliability, not profiles.</p>
+<h2 id="my-role">My role</h2>
+<p>Founder, product designer and engineer. I wrote the product spec, designed the UX, and built the iOS app, backend and web apps, using AI coding agents (Claude) with my own review. ~9% of commits in the repo are Claude-co-authored.</p>
+<h2 id="architecture-public-level">Architecture (public level)</h2>
+<ul>
+<li>iOS: SwiftUI (~78k lines, 209 files).</li>
+<li>Android: native Kotlin (Jetpack Compose) app on Google Play, same backend.</li>
+<li>Backend: Cloudflare Workers (TypeScript) + D1 (SQLite) with 223 versioned migrations.</li>
+<li>Realtime: Durable Objects per user hub and per geographic zone; WebSockets; Cloudflare Realtime SFU for voice calls.</li>
+<li>Web: Next.js admin dashboard, venue platform, landing site.</li>
+<li>Delivery: Turborepo/pnpm monorepo; GitHub Actions (staging/prod deploys, dependency scan, secret rotation); Sentry. See <code>lati-architecture.svg</code>.</li>
+</ul>
+<h2 id="key-decisions">Key decisions</h2>
+<ol type="1">
+<li>Edge-first: Workers + D1 keep latency low and ops near zero for one engineer.</li>
+<li>One Durable Object per user as the realtime hub (hibernation keeps idle cost down) instead of one per conversation — simpler fan-out for chat, typing, reads, game updates and calls.</li>
+<li>Geo-sharded zones for pickup broadcast so busy cities don’t share one hot object.</li>
+<li>Trust-based reputation to reduce no-shows rather than profile browsing.</li>
+</ol>
+<h2 id="challenges">Challenges</h2>
+<p>Real-time consistency across devices; App Store review; keeping a 200k-line codebase coherent while moving fast with AI agents — answered with tests (~215 backend test files), typechecks, CI and staged deploys.</p>
+<h2 id="outcomes-verified">Outcomes (verified)</h2>
+<p>Live on the App Store since 2026-08-17 (v1.0.2 on 08-18) with regular updates, and on Google Play (https://play.google.com/store/apps/details?id=com.getlati.app); 3 web properties live (getlati.com, business.getlati.com). <strong>No user or revenue numbers are published here because none are verified.</strong></p>
+<h2 id="lessons">Lessons</h2>
+<p>Using the product myself (running real games in Melbourne) found more bugs than any spec: invite links, calling, voice memos, check-in and event photos all came from those runs.</p>
+<h2 id="next">Next</h2>
+<p>Vietnam launch in 2027; venue/business platform.</p>
+</body>
+</html>
